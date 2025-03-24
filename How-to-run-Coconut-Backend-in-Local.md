@@ -114,14 +114,20 @@ Follow these simple steps to test the Google OAuth authentication:
     - You'll receive an Access Token, Refresh Token, and ID Token
 
 5. Test the API:
-    - For API requests requiring authentication, use the Access Token:
+    - For API requests requiring authentication, use the ID Token for `/auth`:
       ```
-      curl -H "Authorization: Bearer YOUR_ACCESS_TOKEN" http://localhost:8000/api/protected-endpoint
+      {
+          "id_token": ID Token from Google Auth
+      }
       ```
-    - For local API testing, you can also use the ID Token:
-      ```
-      curl -H "Authorization: Bearer YOUR_ID_TOKEN" http://localhost:8000/api/protected-endpoint
-      ```
+      Use Access Token Returned from response of Auth to Authorize for other Api's
+
+      ![image](https://github.com/user-attachments/assets/abda9d0c-125a-46c5-b5ab-e1541db216de)
+
+      Paste Access Token to Authorize
+      ![image](https://github.com/user-attachments/assets/e30a6e9c-77a3-430c-a61d-227a37f5343f)
+
+    
 
 > **Tip for beginners:** The ID Token contains user information and can be decoded at [jwt.io](https://jwt.io/) to see what data your application receives about the user.
 
